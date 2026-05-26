@@ -1,0 +1,192 @@
+{
+  "theme": "dark",
+  "archetype": "5",
+  "colors": {
+    "background": {
+      "main": "#03140C",
+      "secondary": "#051A11",
+      "tertiary": "#082418"
+    },
+    "brand": {
+      "primary": "#0A704E",
+      "primary_hover": "#0C8A60",
+      "secondary": "#06402B",
+      "accent": "#CCFF00",
+      "accent_hover": "#B3E600"
+    },
+    "surface": {
+      "glass": "rgba(255, 255, 255, 0.03)",
+      "glass_hover": "rgba(255, 255, 255, 0.06)",
+      "card": "#0A1F16"
+    },
+    "border": {
+      "subtle": "rgba(255, 255, 255, 0.08)",
+      "highlight": "rgba(204, 255, 0, 0.3)"
+    },
+    "text": {
+      "primary": "#FFFFFF",
+      "secondary": "#B0C4B9",
+      "tertiary": "#7A998B",
+      "accent": "#CCFF00"
+    }
+  },
+  "typography": {
+    "fonts": {
+      "heading": "'Bricolage Grotesque', sans-serif",
+      "body": "'Manrope', sans-serif",
+      "mono": "'JetBrains Mono', monospace"
+    },
+    "google_fonts_url": "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap",
+    "sizes": {
+      "h1": "text-5xl md:text-6xl lg:text-[5rem] leading-[1.05] tracking-tighter font-extrabold",
+      "h2": "text-4xl md:text-5xl leading-tight tracking-tight font-bold",
+      "h3": "text-2xl md:text-3xl leading-snug tracking-tight font-bold",
+      "body_large": "text-lg md:text-xl leading-relaxed text-secondary",
+      "body": "text-base leading-relaxed text-secondary",
+      "label": "text-xs md:text-sm uppercase tracking-[0.2em] font-bold text-accent"
+    }
+  },
+  "spacing": {
+    "section_padding": "py-24 md:py-32",
+    "container": "max-w-7xl mx-auto px-6 md:px-12",
+    "grid_gap": "gap-6 md:gap-8 lg:gap-12",
+    "card_padding": "p-8 md:p-10"
+  },
+  "visual_enhancers": {
+    "glassmorphism": "backdrop-blur-xl bg-white/[0.02] border border-white/[0.05] shadow-[0_8px_32px_rgba(0,0,0,0.4)]",
+    "neon_glow": "drop-shadow-[0_0_15px_rgba(204,255,0,0.4)]",
+    "dark_glow": "shadow-[0_0_50px_-12px_rgba(10,112,78,0.5)]",
+    "border_radius": {
+      "card": "rounded-3xl",
+      "button": "rounded-full",
+      "badge": "rounded-full"
+    }
+  },
+  "motion": {
+    "libraries_required": ["framer-motion", "lucide-react", "react-fast-marquee", "clsx", "tailwind-merge"],
+    "defaults": {
+      "transition": "all 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
+      "hover_card": "hover:-translate-y-2 hover:shadow-[0_20px_40px_-15px_rgba(10,112,78,0.5)]",
+      "framer_variants": {
+        "fadeUp": "{ hidden: { opacity: 0, y: 30 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } } }",
+        "staggerContainer": "{ hidden: { opacity: 0 }, visible: { opacity: 1, transition: { staggerChildren: 0.1 } } }"
+      }
+    }
+  },
+  "sections_blueprint": [
+    {
+      "name": "Header",
+      "type": "navigation",
+      "design_instructions": "Sticky, glassmorphism header. Z-index 50. Nav links hidden on mobile behind a hamburger menu. 'Start Earning ₦' CTA as a pill button with Acid Lime border. Active states for links."
+    },
+    {
+      "name": "Hero",
+      "type": "showcase",
+      "design_instructions": "Massive Bricolage Grotesque headline: 'Get Paid. Every View. In Naira.' The word 'Naira' glows in Acid Lime. Use framer-motion to reveal words. Background should be 'abstract_dark_green_wave'. Integrate 'naira_3d_coin' floating softly. Below headline, 4 animated stats using Framer Motion counters."
+    },
+    {
+      "name": "Marquee",
+      "type": "social_proof",
+      "design_instructions": "Use react-fast-marquee. Continuous scrolling text: 'Fintech • FMCG • Fashion • Nollywood • Telcos'. Use mono font, uppercase, text-tertiary color with wide tracking."
+    },
+    {
+      "name": "Calculator",
+      "type": "interactive_widget",
+      "design_instructions": "Bento-style layout. Left side: Text & instructions. Right side: Glassmorphism card housing the Live Earnings Calculator. Custom styled range slider (Acid Lime track). Real-time Naira output with large animated numbers. Tiers: ₦684/K, ₦2,052/K, ₦4,104/K, ₦6,840/K."
+    },
+    {
+      "name": "How It Works",
+      "type": "features_toggle",
+      "design_instructions": "Large Pill Toggle to switch between 'For Creators' and 'For Brands'. Animated layout shift when toggling. 3 step cards per view, numbered 01, 02, 03. Heavy use of negative space."
+    },
+    {
+      "name": "Creator Earnings Table",
+      "type": "data_display",
+      "design_instructions": "Dark, sleek table. Starter/Standard/Premium/Elite tiers. Hover rows should highlight with dark green. 'Elite' tier highlighted with Acid Lime borders."
+    },
+    {
+      "name": "Feature Cards",
+      "type": "bento_grid",
+      "design_instructions": "4 cards. 2x2 grid. Zero Follower Min, Direct Bank Transfer in ₦, Verified Fair Transparent, Platforms. Include subtle icons from lucide-react. Card surfaces use neomorphic dark styling."
+    },
+    {
+      "name": "Brand Cost Comparison",
+      "type": "analytics",
+      "design_instructions": "Bar chart simulation using simple divs. Meta (₦23K+), Google (₦19K+), Influencer (₦35K+), ViewPay (₦684-6,840). ViewPay bar should be bright Acid Lime and lowest cost, others muted grey/green."
+    },
+    {
+      "name": "Case Studies",
+      "type": "portfolio",
+      "design_instructions": "Horizontal scroll or 2x2 grid. Polymarket, F1, Druski, Whop. Large typography for '164M views'. Deep green cards with high contrast text."
+    },
+    {
+      "name": "Testimonials",
+      "type": "carousel",
+      "design_instructions": "Card carousel or masonry grid. 3 testimonials (Adaeze O., Kunle A., Tunde M.). Include 5-star icons in Acid Lime. Use portrait images from 'creator_studio_portraits'."
+    },
+    {
+      "name": "Pricing",
+      "type": "pricing_cards",
+      "design_instructions": "3 columns. Free, Pro (₦2,500/mo), Brand Campaign. 'Pro' card scaled up slightly with a glowing Acid Lime border and 'Most Popular' badge."
+    },
+    {
+      "name": "Brand Campaign Builder",
+      "type": "interactive_form",
+      "design_instructions": "Multi-step form feel or single robust glassmorphism card. Input budget, auto-calculate estimated views. Dark inputs with neon borders on focus."
+    },
+    {
+      "name": "About",
+      "type": "content",
+      "design_instructions": "Split layout. 'Built in Lagos. Built for Africa.' Large typography. Parent company yosh digitals logo placeholder. Use 'lagos_skyline' image with dark gradient overlay."
+    },
+    {
+      "name": "FAQ & Contact",
+      "type": "accordion_and_form",
+      "design_instructions": "FAQ accordion on the left. Contact form on the right. Form inputs must use Shadcn-style customized for dark mode (bg-white/5, border-white/10). Role selector (Creator/Brand)."
+    },
+    {
+      "name": "Footer",
+      "type": "footer",
+      "design_instructions": "Massive ViewPay logo text. Links grid. Very dark background (#010C08)."
+    }
+  ],
+  "media": {
+    "images": [
+      {
+        "category": "hero_background",
+        "url": "https://static.prod-images.emergentagent.com/jobs/de54ea3c-bf8c-4930-a656-874c906b1598/images/80775ce0abe7d3e2b677ebe730ed53ee818a456aa2d45e89075149b9b7ac86ab.png",
+        "description": "Abstract dark green wave texture for hero background"
+      },
+      {
+        "category": "hero_floating_element",
+        "url": "https://static.prod-images.emergentagent.com/jobs/de54ea3c-bf8c-4930-a656-874c906b1598/images/7e6178e3f0e35db99c66a5d67d92ce27916cf5b34bbaf4d88f44a0e88681a0c8.png",
+        "description": "3D Floating Naira Coin"
+      },
+      {
+        "category": "creator_portrait_1",
+        "url": "https://images.pexels.com/photos/36917954/pexels-photo-36917954.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Nigerian creator in studio"
+      },
+      {
+        "category": "creator_portrait_2",
+        "url": "https://images.pexels.com/photos/36917949/pexels-photo-36917949.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Nigerian podcast creator"
+      },
+      {
+        "category": "about_background",
+        "url": "https://images.pexels.com/photos/36602313/pexels-photo-36602313.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Lagos Skyline Night"
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Run yarn add framer-motion lucide-react react-fast-marquee clsx tailwind-merge.",
+    "Do NOT use HTML inputs. Create custom functional components styled with Tailwind.",
+    "Ensure the layout strictly follows the Dark Luxury + Acid Lime accent theme.",
+    "Add data-testid attributes to all buttons, sliders, form inputs, and accordion triggers.",
+    "Use Bricolage Grotesque for all Headings, keep tracking very tight.",
+    "Do not use transparent headers without backdrop blur.",
+    "The Hero Section should use the 'abstract_dark_green_wave' as a background image with bg-cover and bg-center.",
+    "Build the calculator as a client-side React component with state for the slider and derived state for the Naira output."
+  ]
+}

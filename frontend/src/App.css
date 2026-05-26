@@ -1,0 +1,6 @@
+/* App-level layout overrides */
+.App {
+    background: #03140c;
+    color: #ffffff;
+    min-height: 100vh;
+}

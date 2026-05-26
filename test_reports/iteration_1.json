@@ -1,0 +1,61 @@
+{
+  "summary": "Frontend-only testing of the redesigned ViewPay Africa landing page. Tested all 14 sections, interactive elements (calculator, campaign builder, testimonials carousel, FAQ, contact form, tabs), responsive behaviour and console error hygiene. The page loads cleanly with no console/runtime errors. All critical interactive flows work end-to-end.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {
+        "component": "CaseStudies",
+        "issue": "Case card data-testid pattern uses brand.toLowerCase().replace(/[^a-z]/g, '') which strips digits and slashes. Result: case-polymarket, case-druskicrayo, case-formula (instead of case-formula1), case-whop. All 4 cards render correctly; only the testid names diverge from the original spec (case-0..3 / case-crayo / case-formula1).",
+        "selector": "[data-testid=\"case-druskicrayo\"], [data-testid=\"case-formula\"]",
+        "priority": "LOW"
+      }
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {
+        "screen": "Header",
+        "issues": ["Header glass-on-scroll could not be confirmed via class change on [data-testid='site-header'] (root element class did not change between scrollY=0 and scrollY=1500). Visually the header still looks fine on scroll; if the glass effect is applied to a nested element it works visually, but the testable signal is missing on the outer header element."]
+      }
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "(Optional / LOW) Align CaseStudies data-testids with the spec — either hardcode case-0..3, or normalise brand names so 'Formula 1' -> 'case-formula1' and 'Druski / Crayo' -> 'case-crayo'.",
+    "(Optional) Apply the scroll/glass class transition on the outer [data-testid='site-header'] element so the state change is observable for tests."
+  ],
+  "critical_code_review_comments": [
+    "CaseStudies testid uses regex /[^a-z]/g which silently drops digits — easy to miss. Prefer /[^a-z0-9]/g or an explicit slug map.",
+    "Several section components are large and could be split (e.g. EarningsCalculator, CampaignBuilder, FAQAndContact) for maintainability, but all are under the 700-line guideline currently.",
+    "No backend touched — pure presentational app, no API integration concerns."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "n/a (not tested as per request)", "frontend": "~98%"},
+  "test_credentials": "n/a — no auth in this app",
+  "seed_data_creation": "none",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Single-page React landing at '/'. Use REACT_APP_BACKEND_URL from /app/frontend/.env. Key gotcha: react-controlled <input type='range'> sliders need the native value setter trick — el.value = X then dispatchEvent doesn't work because React skips it. Use Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(el, val) followed by input + change events. Contact form testids are contact-first / contact-last (NOT contact-first-name).",
+  "passed_checks": [
+    "All 14 section testids render (site-header, hero-section, earnings-calculator-section, how-it-works-section, earnings-table-section, brand-comparison-section, case-studies-section, testimonials-section, pricing-section, campaign-builder-section, about-section, final-cta-section, faq-contact-section, site-footer)",
+    "Hero: 4 stat cards (stat-cpm/followers/payout/cheaper) + hero-cta-creator + hero-cta-brand render",
+    "EarningsCalculator: clicking each tier pill (starter→₦59,220, standard→₦174,389, premium→₦347,739, elite→₦576,772) updates calculator-earnings-display correctly; views-slider updates both views-value (100,000→750,000) and earnings (₦174,420→₦1,286,131)",
+    "HowItWorks: tab-creators and tab-brands both render their respective step cards (step-creators-1, step-brands-1)",
+    "EarningsTable: all 4 rows render (tier-row-starter/standard/premium/elite)",
+    "Feature bento: feature-0..3 all render",
+    "BrandComparison: compare-row-0..3 render with animated bars",
+    "Testimonials: prev/next/dot-2 buttons work; auto-rotate confirmed (testimonial-active-0 → testimonial-active-1 after ~6.5s)",
+    "Pricing: plan-free, plan-pro, plan-brand all render",
+    "CampaignBuilder: brand input typing works, platform pill (tiktok) clickable, sliders update est-views (283,333→1,062,500) and est-pool (₦425,000→₦4,250,000) live, preview CTA clickable without crash",
+    "About: value-0..3 cards render",
+    "FAQ: all 6 toggles (faq-toggle-0..5) expand without error",
+    "Contact form: typing in contact-first/last/email/message works; role select works; submit shows '✓ Message sent' text",
+    "Footer: footer-social-0..2 all render",
+    "Scroll progress: [data-testid='scroll-progress'] present and transform updates with scroll (matrix(0.174,...) at scrollY=1500)",
+    "Mobile (390x844): mobile-menu-toggle visible and opens mobile-menu with nav links",
+    "Anchor scroll: clicking #pricing in header scrolls page (scrollY moved to ~6932)",
+    "Zero console errors / page errors across all tested flows"
+  ]
+}
